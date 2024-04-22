@@ -37,6 +37,7 @@ To store a file on the network, a node first processes its name and contents thr
 |name|file_name|contents|transformation_uuid|file_uuid|shard_uuid|created|signature|checksum|
 |---|---|---|---|---|---|---|---|---|
 |size|?|<= 100 MB|16 Bytes|16 Bytes|16 Bytes|64 Bytes|114 Bytes|32 Bytes|
+
 Figure 2. The Design of a shard.
 
 All UUIDs in a shard are generated using UUID V4. The transformation_uuid corresponds to the user-defined sequence of transformations used to compress and encrypt the file_name and contents fields. This is to allow the node that generated the shard to identify what transformations were used, but to obfiscate such information from other nodes. The file_uuid field corresponds to the file and the shard_uuid corresponds to the shard. The created field describes the number of milliseconds between the creation of the shard and 1 January 1970. The signature, using the node’s Ed448 private key, is generated from the concatenation of the file_name, contents, transformation_uuid, file_uuid, shard_uuid, and created fields in that order.  The checksum is generated from the concatenation of the file_name, contents, transformation_uuid, file_uuid, shard_uuid, created, and signature fields in that order.
