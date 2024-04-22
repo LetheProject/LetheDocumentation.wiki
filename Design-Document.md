@@ -54,7 +54,14 @@ The formula for determining the number of duplicate shards is completely arbitra
 Every node provides some fraction of their storage capacity, a storage quota, to the nodes in their network. In terms of shards, the formula for the storage quota is $g(x) = S / x$, where x is the number of nodes and S is the total storage capacity of the node. To account for shard duplication, the functional storage quota of each node on the network is $h(x) = g(x) / f(x)$.
 
 ![](https://github.com/LetheProject/LetheDocumentation/blob/main/figure_4.png)
-Figure 4. The total storage quota of a node in a network, where S = 100 and G = 4.
 
+Figure 4. The total storage quota of a node in a network, $j(x)=Sx/x/f(x)$, where S = 100, G = 4, and x is the number of nodes.
 
+In the example in figure 4, despite the total number of nodes increasing, the storage quota for each node decreases. This is because the growth factor G, is greater than 0. If it was equal to 0, the storage quota would flatten at x = 4 onward. The following section describes an approach to mitigate this.
 
+### 2.2.4. User-less Nodes
+A node has the ability to flag itself as user-less. This means it will not be capable of using the messaging or file storage services of the network. However, it will still provide itself for those services. Thus, for the formula for shard duplication, x refers to the number of nodes minus the number of user-less nodes. The formula for determining a node's file storage quota, in terms of shards, on a network should then be $j(x, x_u) = Sx / x_u / f(x_u)$, where x is the number of nodes, x_u is the number of user-nodes, and S is the storage capacity of every node.
+
+![](https://github.com/LetheProject/LetheDocumentation/blob/main/figure_5.png)
+
+Figure 5. Example of each node's quota, in terms of shards, where S = 100, G = 4, and x_u = $log_2(x) + 1$.
