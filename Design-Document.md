@@ -53,5 +53,8 @@ The formula for determining the number of duplicate shards is completely arbitra
 ### 2.2.3. Storage Quota
 Every node provides some fraction of their storage capacity, a storage quota, to the nodes in their network. In terms of shards, the formula for the storage quota is $g(x) = S / x$, where x is the number of nodes and S is the total storage capacity of the node. To account for shard duplication, the functional storage quota of each node on the network is $h(x) = g(x) / f(x)$.
 
+![](https://github.com/LetheProject/LetheDocumentation/blob/main/figure_4.png)
+Figure 4. The total storage quota of a node in a network, where S = 100 and G = 4.
+
 
 
