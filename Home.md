@@ -23,7 +23,7 @@ A node can choose to revoke its trust of another node. The process is as follows
 ### 2.1.5. Exclusion Flagging
 A node can flag nodes in their network as excluded. This does not constitute as revoking trust. Rather, it is used to ensure the durability of data the node will be storing on their network.
 
-![](https://github.com/LetheProject/LetheDocumentation/blob/main/lethe_project_figure_1.pdf)
+![](https://github.com/LetheProject/LetheDocumentation/blob/main/lethe_project_figure_1.png)
 Figure 1. A problematic network structure.
 
 In example in figure 1, there are two network structures, A and B, which contain some set of nodes each. All of the nodes in the structures, Alice, and Bob trust each other. Let there be a node in structure A named Carol and that they have data stored in structure B. If either Alice and Bob were to revoke there trust of the other, Carol would lose access to their data in structure B. If instead, Carol had flagged either Alice or Bob as excluded, prior to either of them revoking their trust of the other, Carol would have not lost any data, as it could not have been stored in structure B prior. Alternatively, some of the nodes in structure A and B could trust some of the nodes in the other, increasing the number of paths between the two structures, if not merging them entirely.
