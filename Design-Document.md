@@ -64,6 +64,6 @@ A node has the ability to flag itself as user-less. This means it will not be ca
 
 ![](https://github.com/LetheProject/LetheDocumentation/blob/main/figure_5.png)
 
-Figure 5. Example of each node's storage quota, in terms of shards, where S = 100, G = 4, and x_u = $log_2(x) + 1$.
+Figure 5. Example of each node's storage quota, in terms of shards, where $S = 100$, $G = 4$, and $x_u = log_2(x) + 1$.
 
 The example in figure 5 shows that if user-less node growth is linear and user node growth is logarithmic, then the storage of each node in a network will increase as the number of nodes increases.
