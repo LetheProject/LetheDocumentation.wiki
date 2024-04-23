@@ -63,7 +63,7 @@ Every node provides some fraction of their storage capacity, a storage quota, to
 
 ![](https://github.com/LetheProject/LetheDocumentation/blob/main/figure_4.png)
 
-_Figure 5. The total storage quota of a node in a network,_ $j(x)=Sx/x/f(x)$_, where_ $S = 100$_, _$G = 4$_, and x is the number of nodes._
+_Figure 5. The total storage quota of a node in a network,_ $j(x)=Sx/x/f(x)$_, where_ $S = 100$ _, _ $G = 4$ _, and x is the number of nodes._
 
 In the example in figure 5, despite the total number of nodes increasing, the storage quota for each node decreases. This is because the growth factor G, is greater than 0. If it was equal to 0, the storage quota would flatten at x = 4 onward. The following section describes an approach to mitigate this.
 
@@ -72,6 +72,6 @@ A node has the ability to flag itself as user-less. This means it will not be ca
 
 ![](https://github.com/LetheProject/LetheDocumentation/blob/main/figure_5.png)
 
-_Figure 6. Example of each node's storage quota, in terms of shards, where _$S = 100$_, _$G = 4$_, and _$x_u = log_2(x) + 1$.
+_Figure 6. Example of each node's storage quota, in terms of shards, where_ $S = 100$ _, _ $G = 4$ _, and _ $x_u = log_2(x) + 1$.
 
 The example in figure 6 shows that if user-less node growth is linear and user node growth is logarithmic, then the storage of each node in a network will increase as the number of nodes increases.
