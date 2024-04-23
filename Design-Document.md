@@ -63,7 +63,7 @@ Every node provides some fraction of their storage capacity, a storage quota, to
 
 ![](https://github.com/LetheProject/LetheDocumentation/blob/main/figure_4.png)
 
-_Figure 5. The total storage quota of a node in a network, $j(x)=Sx/x/f(x)$, where $S = 100$, $G = 4$, and x is the number of nodes._
+_Figure 5. The total storage quota of a node in a network,_ $j(x)=Sx/x/f(x)$_, where_ $S = 100$_, _$G = 4$_, and x is the number of nodes._
 
 In the example in figure 5, despite the total number of nodes increasing, the storage quota for each node decreases. This is because the growth factor G, is greater than 0. If it was equal to 0, the storage quota would flatten at x = 4 onward. The following section describes an approach to mitigate this.
 
