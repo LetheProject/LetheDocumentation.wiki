@@ -13,7 +13,7 @@ When a node signs the public key of another node, the former node is consider to
 
 ![](https://github.com/LetheProject/LetheDocumentation/blob/main/alice_bob_carol_indirect_trust.png)
 
-Figure 1. An example of a network.
+_Figure 1. An example of a network._
 
 In the example in figure 1, Alice and Bob are in direct mutual trust with each other. Bob directly trusts Carol and Carol directly trusts Alice. Direct trust is considered to be a degree of separation of one. If Alice is to trust Carol, directly that is, and Carol is to trust Bob, then both Alice and Carol must accept a degree of separation of at least two. Assuming that is true, Alice's network consists of Bob and Carol; Bob's network consists of Alice and Carol; and Carol's network consists of Alice and Bob.
 
