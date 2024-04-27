@@ -50,11 +50,11 @@ _Figure 3. The sesign of a shard._
 All UUIDs in a shard are generated using UUID V4. The transformation_uuid corresponds to the user-defined sequence of transformations used to compress and encrypt the file_name and contents fields. This is to allow the node that generated the shard to identify what transformations were used, but to obfiscate such information from other nodes. The file_uuid field corresponds to the file and the shard_uuid corresponds to the shard. The created field describes the number of milliseconds between the creation of the shard and 1 January 1970. The signature, using the node’s Ed448 private key, is generated from the concatenation of the file_name, contents, transformation_uuid, file_uuid, shard_uuid, and created fields in that order.  The checksum is generated from the concatenation of the file_name, contents, transformation_uuid, file_uuid, shard_uuid, created, and signature fields in that order.
 
 #### 2.2.2. Shard Duplication
-The formula $f(x)=floor(min(4, x) + max(0, Glog_10(x) - G))$, where x is the number of nodes in the network and G is the growth factor, is used to determine the number of duplication.
+The formula $f(x)=floor(min(d_i, x) + max(0, Glog_10(x) - G))$, where x is the number of nodes in the network and G is the growth factor, is used to determine the number of duplication.
 
 ![](https://github.com/LetheProject/LetheDocumentation/blob/main/figure_3.png)
 
-_Figure 4. A graph of the function for shard duplication from 1 node to 100, where G = 4._
+_Figure 4. A graph of the function for shard duplication from 1 node to 100, where G = 4, and_ $d_i = 4$.
 
 The formula for determining the number of duplicate shards is completely arbitrary. What nodes are chosen is random, constrained by two conditions: will this exceed the storing node’s storage quota and will this exceed the storing node’s storage bandwidth. If either of these are true, then the node is not considered during selection. 
 
@@ -63,7 +63,7 @@ Every node provides some fraction of their storage capacity, a storage quota, to
 
 ![](https://github.com/LetheProject/LetheDocumentation/blob/main/figure_4.png)
 
-_Figure 5. The total storage quota of a node in a network,_ $j(x)=Sx/x/f(x)$_, where_ $S = 100$, $G = 4$ _, and x is the number of nodes._
+_Figure 5. The total storage quota of a node in a network,_ $j(x)=Sx/x/f(x)$_, where_ $S = 100$, $G = 4$ _, $d_i = 4$,_ and x is the number of nodes._
 
 In the example in figure 5, despite the total number of nodes increasing, the storage quota for each node decreases. This is because the growth factor G, is greater than 0. If it was equal to 0, the storage quota would flatten at x = 4 onward. The following section describes an approach to mitigate this.
 
@@ -72,6 +72,6 @@ A node has the ability to flag itself as user-less. This means it will not be ca
 
 ![](https://github.com/LetheProject/LetheDocumentation/blob/main/figure_5.png)
 
-_Figure 6. Example of each node's storage quota, in terms of shards, where_ $S = 100$, $G = 4$ _, and_ $x_u = log_2(x) + 1$.
+_Figure 6. Example of each node's storage quota, in terms of shards, where_ $S = 100$, $G = 4$ _, $d_i = 4$, _ and_ $x_u = log_2(x) + 1$.
 
 The example in figure 6 shows that if user-less node growth is linear and user node growth is logarithmic, then the storage of each node in a network will increase as the number of nodes increases.
