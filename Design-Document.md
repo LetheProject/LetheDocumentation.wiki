@@ -38,6 +38,9 @@ A node has the ability to identify itself as user-less. This means it will not b
 #### 2.1.6. Network Communication
 Nodes that directly trust each other send requests and responses to each other directly. If a node does so with a node it indirectly trusts, it does so indirectly. Specifically it tunnels the request or response through a path of nodes starting with one it directly trusts and ending with the target node. The purpose of this tunneling is to allow for some level of anonymity, in terms of IP addresses, between nodes of indirect trust.
 
+#### 2.1.7. Network Discovery
+The process of network discovery is how a node determines what its network is. Initially, the node must trust one node. TODO
+
 ### 2.2. File Storage
 Nodes may store files on their network. These files processed using compression and/or encryption as configured by the user. They are fragmented into shards. These shards are duplicated for the sake of durability and then stored amongst the nodes of the network.
 
